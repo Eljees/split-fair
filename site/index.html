@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>split-fair: who owes whom, without an account</title>
+    <meta name="description" content="Split trip, dinner and flat expenses. No signup, no daily limit, no ads. Share the group as a link." />
+    <style>
+      * { box-sizing: border-box; }
+      [hidden] { display: none !important; }
+      body { margin: 0; background: #fff1ec; color: #3b0d1f; font: 17px/1.5 system-ui, sans-serif; }
+      main { max-width: 680px; margin: 0 auto; padding: 44px 18px; }
+      h1 { margin: 0 0 8px; font-size: clamp(34px, 8vw, 56px); line-height: 1.02; letter-spacing: -0.035em; }
+      h2 { margin: 34px 0 10px; font-size: 21px; }
+      p { margin: 0 0 14px; }
+      input, select, button { padding: 11px 13px; border: 1.5px solid #3b0d1f; border-radius: 8px; background: #fff; color: inherit; font: inherit; }
+      input { width: 100%; }
+      button { cursor: pointer; font-weight: 600; }
+      button:disabled { opacity: 0.35; cursor: default; }
+      .main { background: #d6336c; border-color: #d6336c; color: #fff; }
+      .row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+      .row > * { flex: 1 1 140px; }
+      .row > button { flex: 0 0 auto; }
+      label { font-size: 14px; font-weight: 600; }
+      ul { margin: 0; padding: 0; list-style: none; }
+      #people { display: flex; flex-wrap: wrap; gap: 8px; }
+      #people li { padding: 5px 6px 5px 14px; border-radius: 99px; background: #ffd0c2; font-weight: 600; }
+      #people button { padding: 0 8px; border: 0; background: none; }
+      #who { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; margin: 12px 0; }
+      #items li, #pays li { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #f3c1b1; }
+      #items div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+      #items span { display: block; font-size: 14px; }
+      #items button { padding: 5px 10px; font-size: 14px; }
+      #result { margin-top: 34px; padding: 22px; border-radius: 14px; background: #3b0d1f; color: #fff; }
+      #result h2 { margin-top: 0; }
+      #pays li { gap: 6px; border-color: #6d2a43; font-size: 19px; }
+      #pays b { margin-left: auto; color: #ffd0c2; }
+      #error { min-height: 26px; color: #b00020; font-weight: 600; }
+      footer { margin-top: 40px; font-size: 14px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Who owes whom?</h1>
+      <p>Trips, dinners, shared flats. No account, no daily limit. Share the whole group as a link.</p>
+      <div class="row"><label>Group name<input id="title" maxlength="100" placeholder="Weekend trip" /></label><label>Currency<input id="currency" maxlength="8" placeholder="EUR" /></label></div>
+      <h2>People</h2>
+      <form id="addperson" class="row"><input id="person" aria-label="Names, separated by commas" placeholder="Ada, Ben, Cem" /><button>Add</button></form>
+      <ul id="people"></ul>
+      <p id="hint">Add at least two people to start.</p>
+      <form id="expense">
+        <h2>Add an expense</h2>
+        <div class="row">
+          <label>What<input id="what" maxlength="100" placeholder="Dinner" /></label>
+          <label>Amount<input id="amount" inputmode="decimal" placeholder="48.50" required /></label>
+          <label>Paid by<br /><select id="by"></select></label>
+        </div>
+        <details><summary>Not split equally?</summary><p>Set shares: 0 leaves someone out, 2 counts them twice.</p><div id="who"></div></details>
+        <p><button class="main">Add expense</button></p>
+      </form>
+      <div id="error" role="alert"></div>
+      <ul id="items"></ul>
+      <section id="result" aria-live="polite"><h2>To settle up</h2><ul id="pays"></ul><p id="total" style="margin: 14px 0 0"></p></section>
+      <p style="margin-top: 20px"><button id="share" type="button">Copy link for the group</button> <button id="reset" type="button">Start over</button></p>
+      <footer>The link contains the group itself, so anyone with it can read it. Changes after that are not synced: send a new link. <a href="https://github.com/z00mggwp/split-fair">Source code</a></footer>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

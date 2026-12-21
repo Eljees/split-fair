@@ -1,0 +1,13 @@
+{
+  "name": "split-fair",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Split shared expenses without an account",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/split.test.js",
+    "lint": "node --check site/split.js && node --check site/app.js",
+    "serve": "python -m http.server 8123 --directory site"
+  }
+}
